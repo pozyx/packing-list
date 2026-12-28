@@ -34,6 +34,7 @@
     "ports": "5301-5399"
   },
   "github": {
+    "rulesetId": 30748874,
     "ciCheck": "build-and-test",
     "reviewCheck": "claude-review"
   }
