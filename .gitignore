@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# the app's data
+*.db
+
+# secrets
+.env
+
+# sdlc plugin
+docs/work/.plans/
+.claude/worktrees/
+.claude/settings.local.json
