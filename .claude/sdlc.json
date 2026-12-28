@@ -1,0 +1,40 @@
+{
+  "commands": {
+    "build": ".venv/bin/python -m ruff check .",
+    "test": ".venv/bin/python -m pytest -q",
+    "format": [
+      {
+        "match": "\\.py$",
+        "run": ".venv/bin/python -m ruff format {file}"
+      }
+    ]
+  },
+  "paths": {
+    "code": [
+      "packing_list/",
+      "requirements.txt",
+      "requirements-dev.txt",
+      ".python-version"
+    ],
+    "tests": [
+      "tests/"
+    ],
+    "reviewFree": [
+      "docs/"
+    ]
+  },
+  "stopTests": {
+    "failureLines": "^(FAILED|ERROR) |^E "
+  },
+  "app": {
+    "start": ".venv/bin/python -m flask --app packing_list run --port {port}",
+    "env": {
+      "PACKING_LIST_DB": "{dataDir}/verify.db"
+    },
+    "ports": "5301-5399"
+  },
+  "github": {
+    "ciCheck": "build-and-test",
+    "reviewCheck": "claude-review"
+  }
+}
