@@ -2,6 +2,7 @@
 
 PR: [#4](https://github.com/pozyx/packing-list/pull/4)
 Reviewed: `75cb238`
+Approved for merge by Martin on 2026-12-29 (in chat)
 
 Build and tests: verify (`8496f4e`; code and tests are the same in `75cb238`), and the PR's CI on `cdf3c8b`. The
 reviewer itself only reads.
