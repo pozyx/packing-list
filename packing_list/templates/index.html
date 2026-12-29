@@ -1,11 +1,73 @@
+{% macro thing(item) %}
+<li>
+  <form method="post" action="{{ url_for('set_packed', item_id=item.id) }}">
+    <input type="hidden" name="packed" value="{{ 0 if item.packed else 1 }}">
+    <label>
+      <input type="checkbox" autocomplete="off" onchange="this.form.requestSubmit()"{% if item.packed %} checked{% endif %}>
+      {{ item.name }}
+    </label>
+  </form>
+  <form method="post" action="{{ url_for('remove', item_id=item.id) }}">
+    <button aria-label="Remove {{ item.name }}">Remove</button>
+  </form>
+</li>
+{% endmacro %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Packing list</title>
+    <style>
+      body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+      input, button { font: inherit; }
+      .add { display: flex; gap: 0.5rem; }
+      .add input { flex: 1; min-width: 0; }
+      [role="alert"] { color: #b00020; overflow-wrap: anywhere; }
+      ul { list-style: none; padding: 0; }
+      li { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 0.25rem 0; }
+      label { overflow-wrap: anywhere; }
+    </style>
   </head>
   <body>
     <h1>Packing list</h1>
+
+    <form class="add" method="post" action="{{ url_for('index') }}">
+      <input name="name" value="{{ typed }}" aria-label="What to pack" autocomplete="off"
+        {%- if message or request.args.added or not (to_pack or packed) %} autofocus{% endif %}>
+      <button>Add</button>
+    </form>
+    {% if message %}
+    <p role="alert">{{ message }}</p>
+    {% endif %}
+
+    {% if to_pack or packed %}
+    <section id="to-pack">
+      <h2>Still to pack ({{ to_pack|length }})</h2>
+      {% if to_pack %}
+      <ul>
+        {% for item in to_pack %}{{ thing(item) }}{% endfor %}
+      </ul>
+      {% else %}
+      <p>Everything is packed.</p>
+      {% endif %}
+    </section>
+
+    <section id="packed">
+      <h2>Packed ({{ packed|length }})</h2>
+      {% if packed %}
+      <ul>
+        {% for item in packed %}{{ thing(item) }}{% endfor %}
+      </ul>
+      <form method="post" action="{{ url_for('untick_all') }}" onsubmit="return confirm('Untick everything?')">
+        <button>Untick everything</button>
+      </form>
+      {% else %}
+      <p>Nothing is packed yet.</p>
+      {% endif %}
+    </section>
+    {% else %}
+    <p>Your list is empty. Add the first thing to pack.</p>
+    {% endif %}
   </body>
 </html>
