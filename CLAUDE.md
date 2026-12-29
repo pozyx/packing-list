@@ -13,8 +13,9 @@ A small web app for packing lists for trips. Python and Flask. Keep it simple, w
 ## Architecture
 
 One Flask app, made by `create_app()` in `packing_list/__init__.py`, which holds the routes. The pages are Jinja
-templates. Nothing is stored yet. The setting `DATABASE` is the path for the app's data (from the environment variable
-`PACKING_LIST_DB`, default `packing-list.db`): use it for anything stored, so a test copy never touches real data.
+templates. The list is stored in a SQLite database, through `packing_list/storage.py`. The setting `DATABASE` is its path
+(from the environment variable `PACKING_LIST_DB`, default `packing-list.db`): use it for anything stored, so a test copy
+never touches real data.
 
 - `packing_list/`: the app
 - `packing_list/templates/`: the HTML pages
