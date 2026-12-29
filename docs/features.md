@@ -25,6 +25,7 @@ Shaped by: the project's setup, [#3](work/3-packing-list/spec.md).
 - **Two parts:** "Still to pack" on top and "Packed" below, each with its number of things. Both keep the order in which
   the things were added.
 - **Ticking:** a tick moves a thing to "Packed", unticking moves it back to its place in the order. Saved at once.
+- **Scrolling:** after a tick, a removal or "Untick everything", the page stays where it was scrolled to.
 - **Removing:** "Remove" takes one thing off the list at once, without a question.
 - **Untick everything:** shown when something is packed. After a question, all things are back in "Still to pack".
 - **Messages:** with no things, "Your list is empty. Add the first thing to pack." and no parts. An empty "Still to pack"
