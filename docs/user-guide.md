@@ -2,8 +2,8 @@
 
 Status: draft
 
-An app for packing for a trip: write down what you need and tick off what's in the bag. This page shows how to use it. (The exact rules, for the team, are in
-[features.md](features.md).)
+An app for packing for a trip: write down what you need and tick off what's in the bag. This page shows how to use it.
+(The exact rules, for the team, are in [features.md](features.md).)
 
 ## Open the app
 
